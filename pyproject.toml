@@ -48,12 +48,15 @@ log_cli_level = "WARNING"
 
 [tool.ruff.lint]
 select = [
-    "E4", "E7", "E9", "F",
+    "E4", "E501", "E7", "E9", "W505", "F",
     "D101", "D102", "D103", "D105", "D106", "D207", "D208", "D416", "D417", "D419",
     "I",
     "B",
 ]
 ignore = ["E741"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 80
 
 [tool.ruff.lint.pydocstyle]
 convention = "google"
