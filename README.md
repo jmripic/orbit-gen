@@ -86,7 +86,7 @@ Available preset keys, and their supported systems listed in brackets (see `orbi
 
 ## Output
 
-`fam.save()` writes a `.npz` file (named after the preset, in `cfg.output_dir`)
+`fam.save()` writes a `.npz` file (named `<system>_<preset>.npz`, in `cfg.output_dir`)
 containing initial states, periods, and `mu_star` for all converged orbits:
 
 ```python
@@ -135,6 +135,8 @@ uv run ruff check     # Lint
 uv run ruff format    # Format
 uv run deptry src     # Check imports
 ```
+
+Code lines are limited to 88 characters, docstrings and comments are limited to 80.
 
 ### Scripts
 
