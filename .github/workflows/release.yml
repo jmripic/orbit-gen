@@ -27,6 +27,14 @@ jobs:
       - name: Install Python
         run: uv python install 3.12
 
+      - name: Check tag matches project version
+        run: |
+          version="$(uv version --short)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match project version $version"
+            exit 1
+          fi
+
       - name: Build
         run: uv build
 
