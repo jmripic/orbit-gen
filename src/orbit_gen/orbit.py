@@ -8,14 +8,15 @@ from orbit_gen.utils import eom, units
 class Orbit:
     """Single corrected periodic orbit in the CR3BP
 
-    Represents a converged periodic orbit obtained from a differential correction
-    procedure in the circular restricted three-body problem (CR3BP). The orbit
-    is defined at a symmetry-plane crossing and can be numerically propagated to
-    recover the full trajectory.
+    Represents a converged periodic orbit obtained from a differential
+    correction procedure in the circular restricted three-body problem (CR3BP).
+    The orbit is defined at a symmetry-plane crossing and can be numerically
+    propagated to recover the full trajectory.
 
     Args:
         x0 (float):
-            x-position at symmetry-plane crossing in canonical distance units (DU).
+            x-position at symmetry-plane crossing in canonical distance units
+            (DU).
         z0 (float):
             z-position at symmetry-plane crossing in DU.
         vy0 (float):
@@ -27,8 +28,8 @@ class Orbit:
 
     Attributes:
         states (ndarray or None):
-            Trajectory array of shape (N, 6) containing
-            [x, y, z, vx, vy, vz] along the orbit. None until `propagate()` is called.
+            Trajectory array of shape (N, 6) containing [x, y, z, vx, vy, vz]
+            along the orbit. None until `propagate()` is called.
         times (ndarray or None):
             Time array of shape (N,) corresponding to `states`. None until
             `propagate()` is called.
@@ -138,13 +139,13 @@ class Orbit:
     def save(self, path):
         """Save orbit initial conditions and period to an NPZ file
 
-        Serializes the orbit’s defining parameters (initial state and period)
-        to a NumPy `.npz` archive for later reuse or reconstruction.
+        Serializes the orbit’s defining parameters (initial state and period) to
+        a NumPy `.npz` archive for later reuse or reconstruction.
 
         Args:
             path (str or pathlib.Path):
-                Destination file path for the `.npz` archive. If the extension is
-                omitted, `.npz` is assumed.
+                Destination file path for the `.npz` archive. If the extension
+                is omitted, `.npz` is assumed.
         """
 
         if self.states is None:

@@ -25,8 +25,7 @@ def test_propagate_shapes_types(free_var, mu_star):
 
 
 def test_jacobi_constant_conserved_along_trajectory(free_var, mu_star):
-    # Ensures Jacobi constant remains roughly constant throughout
-    # a trajectory.
+    # Ensures Jacobi constant remains roughly constant throughout a trajectory.
     states, _ = eom.propagate(free_var, mu_star)
 
     jc_values = []
@@ -54,8 +53,8 @@ def test_velocity_passthrough_and_autonomous(mu_star):
 
 
 def test_stm_jacobian(mu_star):
-    # With Phi=I, cr3bp_eom returns dPhi = J. Verify against numerical
-    # finite difference across all 6 state components.
+    # With Phi=I, cr3bp_eom returns dPhi = J. Verify against numerical finite
+    # difference across all 6 state components.
     w_state = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]
     w = w_state + list(np.eye(6).flatten())
 
@@ -73,8 +72,7 @@ def test_stm_jacobian(mu_star):
 
 
 def test_constraint_output(free_var, mu_star):
-    # Ensures constraint returns correct types/shapes
-    # STM not included
+    # Ensures constraint returns correct types/shapes; STM not included
     states, _ = eom.propagate(free_var, mu_star)
     Fx, state_half_T, Phi = eom.constraint(free_var, mu_star)
 

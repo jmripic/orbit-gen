@@ -13,8 +13,8 @@ from orbit_gen.utils import eom, units
 class Family:
     """Family of CR3BP periodic orbits
 
-    Generates a family of periodic orbits in the circular restricted
-    three-body problem (CR3BP).
+    Generates a family of periodic orbits in the circular restricted three-body
+    problem (CR3BP).
 
     Args:
         cfg (RunConfig):
@@ -135,7 +135,7 @@ class Family:
                     mu_star=self.mu_star,
                     canonical_units=self.cfg.system.canonical_units,
                 )
-                # Store already-computed trajectory so propagate() isn't needed again
+                # Store already-computed trajectory
                 orbit.states = states
                 orbit.times = times
                 S = np.diag([1.0, -1.0, 1.0, -1.0, 1.0, -1.0])
@@ -216,16 +216,17 @@ class Family:
         return X, error, stm_half_T
 
     def _propagate_and_validate(self, X: list) -> tuple[np.ndarray, np.ndarray, bool]:
-        """Propagate one full orbital period and check primary and secondary intersection
+        """Propagate one full orbital period and check primary and secondary
+        intersection
 
-        Numerically integrates the trajectory over a full orbital period from the
-        given initial conditions, then evaluates whether the trajectory intersects
-        or enters the primary or secondary body.
+        Numerically integrates the trajectory over a full orbital period from
+        the given initial conditions, then evaluates whether the trajectory
+        intersects or enters the primary or secondary body.
 
         Args:
             X (array-like):
-                Free-variable vector [x0, z0, vy0, T/2] defining the initial state
-                and half-period used for symmetric propagation.
+                Free-variable vector [x0, z0, vy0, T/2] defining the initial
+                state and half-period used for symmetric propagation.
 
         Returns:
             states (ndarray):
@@ -234,8 +235,8 @@ class Family:
             times (ndarray):
                 Time samples corresponding to each state, shape (N,).
             valid (bool):
-                False if the trajectory intersects the primary or secondary body;
-                True otherwise.
+                False if the trajectory intersects the primary or secondary
+                body; True otherwise.
         """
 
         X_full = X.copy()
@@ -270,20 +271,21 @@ class Family:
 
         Predicts the next orbit a distance `step` along the family tangent, then
         solves the periodicity constraints together with the pseudo-arclength
-        condition by Newton's method with the exact Jacobian
-        from the state transition matrix. If Newton does not converge within 10
-        iterations, or the new orbit fails the same-family check, the step is
-        halved and retried, up to 6 times. The same-family check requires the
-        chord from the old to the new orbit to point roughly along the mean of the two
+        condition by Newton's method with the exact Jacobian from the state
+        transition matrix. If Newton does not converge within 10 iterations, or
+        the new orbit fails the same-family check, the step is halved and
+        retried, up to 6 times. The same-family check requires the chord from
+        the old to the new orbit to point roughly along the mean of the two
         family tangents.
 
         Args:
             X (ndarray):
                 Current free-variable vector at the current solution point.
             z (ndarray or None):
-                Current tangent direction vector along the continuation manifold.
-                None on the first step: the family tangent at X is used, oriented
-                so the period initially increases for a positive step.
+                Current tangent direction vector along the continuation
+                manifold. None on the first step: the family tangent at X is
+                used, oriented so the period initially increases for a positive
+                step.
 
         Returns:
             X_new (ndarray):
@@ -355,9 +357,10 @@ class Family:
     def plot(self):
         """Plot all orbits in the family on a single 3D figure
 
-        Generates a 3D visualization of all stored periodic orbits in the family,
-        typically in canonical CR3BP coordinates. Each orbit is plotted in the same
-        figure for qualitative comparison of geometry across the continuation family.
+        Generates a 3D visualization of all stored periodic orbits in the
+        family, typically in canonical CR3BP coordinates. Each orbit is plotted
+        in the same figure for qualitative comparison of geometry across the
+        continuation family.
 
         Raises:
             ImportError:

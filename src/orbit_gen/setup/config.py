@@ -22,8 +22,8 @@ class ContinuationConfig:
         eps (float):
             Convergence tolerance on the constraint residual norm
         max_iter (int):
-            Maximum number of Newton iterations for a single
-            differential correction attempt
+            Maximum number of Newton iterations for a single differential
+            correction attempt
         max_period_days (float):
             Maximum allowable full orbit period, in days (no limit by default)
         max_solutions (int):
@@ -82,7 +82,8 @@ class RunConfig:
 
     @property
     def output_path(self) -> Path:
-        """Path: Full path of the output .npz file, output_dir / output_filename."""
+        """Path: Full path of the output .npz file, output_dir /
+        output_filename."""
         return self.output_dir / self.output_filename
 
     @classmethod
@@ -108,8 +109,8 @@ class RunConfig:
         if data["system"] not in PRESETS[data["preset"]]:
             available = list(PRESETS[data["preset"]].keys())
             raise ValueError(
-                f"Preset {data['preset']} is not available for system {data['system']}. "
-                f"Available systems: {available}"
+                f"Preset {data['preset']} is not available for system "
+                f"{data['system']}. Available systems: {available}"
             )
 
         ic = PRESETS[data["preset"]][data["system"]]

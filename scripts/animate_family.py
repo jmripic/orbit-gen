@@ -62,8 +62,8 @@ def canonical_units(cfg: RunConfig) -> CanonicalUnits:
 def reference_points(system: SystemConfig, mu_star: float) -> dict[str, float]:
     """Positions of the collinear Lagrange points and the two bodies
 
-    Finds L1, L2, and L3 as the roots of the x-acceleration of a particle at rest
-    on the x-axis. All points lie on the x-axis (y = z = 0).
+    Finds L1, L2, and L3 as the roots of the x-acceleration of a particle at
+    rest on the x-axis. All points lie on the x-axis (y = z = 0).
 
     Args:
         system (SystemConfig):
@@ -199,8 +199,8 @@ hud = ax.text2D(
 def update(frame: int) -> None:
     """Draw one animation frame
 
-    Orbits before the active one are drawn in full and dimmed, the active orbit is
-    drawn up to the current reveal step, and the camera rotates every frame.
+    Orbits before the active one are drawn in full and dimmed, the active orbit
+    is drawn up to the current reveal step, and the camera rotates every frame.
 
     Args:
         frame (int):

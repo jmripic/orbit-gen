@@ -43,8 +43,8 @@ def cache_dir() -> Path:
 
     Returns:
         direc (pathlib.Path):
-            The `kernels` folder inside the platformdirs user cache directory for
-            orbit-gen.
+            The `kernels` folder inside the platformdirs user cache directory
+            for orbit-gen.
     """
     direc = Path(user_cache_dir("orbit-gen")) / "kernels"
     direc.mkdir(parents=True, exist_ok=True)
@@ -52,7 +52,8 @@ def cache_dir() -> Path:
 
 
 def ensure_kernel(spec: KernelSpec) -> Path:
-    """Return the cached path of a kernel, downloading it first if missing or empty
+    """Return the cached path of a kernel, downloading it first if missing or
+    empty
 
     Args:
         spec (KernelSpec):

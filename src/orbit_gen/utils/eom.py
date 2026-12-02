@@ -3,16 +3,19 @@ from scipy.integrate import solve_ivp
 
 
 def cr3bp_eom(t, w, mu_star):
-    """Equations of motion for the CR3BP in the rotating frame with optional STM propagation
+    """Equations of motion for the CR3BP in the rotating frame with optional STM
+    propagation
 
-    Computes the time derivative of the state in the circular restricted three-body problem
-    (CR3BP). Supports both pure state propagation and augmented state propagation including
-    a flattened 6×6 state transition matrix (STM).
+    Computes the time derivative of the state in the circular restricted
+    three-body problem (CR3BP). Supports both pure state propagation and
+    augmented state propagation including a flattened 6×6 state transition
+    matrix (STM).
 
     Args:
         t (float):
-            Time variable (required by ODE integrators such as `scipy.integrate.solve_ivp`
-            but not explicitly used in the CR3BP formulation).
+            Time variable (required by ODE integrators such as
+            `scipy.integrate.solve_ivp` but not explicitly used in the CR3BP
+            formulation).
         w (array_like):
             State vector. Two supported formats:
                 - len == 6: [x, y, z, vx, vy, vz]
@@ -175,8 +178,8 @@ def constraint(free_var, mu_star, r_min=None):
 
     Returns:
         Fx (ndarray, shape (3,)):
-            Periodicity constraint residuals evaluated at T/2:
-            typically enforcing symmetry conditions such as [y, vx, vz].
+            Periodicity constraint residuals evaluated at T/2: typically
+            enforcing symmetry conditions such as [y, vx, vz].
         state_half_T (ndarray, shape (6,)):
             State evaluated at T/2.
         Phi (ndarray, shape (6, 6)):
@@ -201,8 +204,8 @@ def constraint(free_var, mu_star, r_min=None):
 def jacobian(free_var, mu_star, state_half_T, Phi):
     """Compute Jacobian of periodicity constraints for differential correction
 
-    Evaluates the sensitivity matrix dFx/dX for the CR3BP periodicity constraints
-    used in the single-shooting differential corrector.
+    Evaluates the sensitivity matrix dFx/dX for the CR3BP periodicity
+    constraints used in the single-shooting differential corrector.
 
     Args:
         free_var (array_like):
@@ -216,7 +219,8 @@ def jacobian(free_var, mu_star, state_half_T, Phi):
 
     Returns:
         dFx (ndarray, shape (3, 4)):
-            Jacobian matrix of constraint residuals with respect to free variables.
+            Jacobian matrix of constraint residuals with respect to free
+            variables.
     """
 
     phis = np.array(
