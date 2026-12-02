@@ -15,14 +15,11 @@ __pycache__/
 *.mat
 *.npz
 
-# Grace Files
-*sandbox*.py
-*/GNSSOrbits/*
-*/graveyardOrbits/*
-*/forcedOrbits/*
-
 /tools/
 .coverage
 
 # User Input
 orbit_config.yaml
+
+# macOS
+.DS_Store
