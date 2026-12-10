@@ -17,6 +17,9 @@ updates:
   # Keep the pyproject.toml pins and uv.lock up to date.
   - package-ecosystem: "uv"
     directory: "/"
+    allow:
+      - dependency-name: "ruff"
+      - dependency-name: "uv_build"
     schedule:
       interval: "monthly"
     # Only propose releases that are at least a week old.
