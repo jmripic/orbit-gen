@@ -13,3 +13,19 @@ updates:
       github-actions:
         patterns:
           - "*"
+
+  # Keep the pyproject.toml pins and uv.lock up to date.
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # Only propose releases that are at least a week old.
+    cooldown:
+      default-days: 7
+    # Library: keep lower bounds; change a pin only when it excludes the new release.
+    versioning-strategy: "widen"
+    # All Python updates in one PR.
+    groups:
+      python:
+        patterns:
+          - "*"
