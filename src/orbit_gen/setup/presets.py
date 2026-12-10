@@ -116,10 +116,10 @@ PRESETS: dict[str, dict[str, OrbitIC]] = {
     "3_1_Lunar_Resonant_Planar": {
         "EM": OrbitIC(
             name="EM_3_1_Lunar_Resonant_Planar",
-            x0=2.4285786740195644e-3,
-            z0=-7.6513528595122203e-57,
-            vy0=1.1534396288254891e1,
-            half_period=6.2649639398149954e0 / 2,
+            x0=2.6834905496649175e-1,
+            z0=-6.3120725168337687e-26,
+            vy0=1.9527975973990859e0,
+            half_period=6.5161702896434202e0 / 2,
         ),
     },
     "L2_Double_Loop": {
